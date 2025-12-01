@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedHeadMoto | Motivation & Travel</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Hide sections by default, show via JS */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                
+                <div onclick="navigateTo('home')" class="flex items-center cursor-pointer group">
+                    <div class="relative w-10 h-10 mr-3">
+                        <div class="absolute inset-0 bg-emerald-600 rounded-full opacity-20 group-hover:scale-110 transition-transform"></div>
+                        <i data-lucide="bike" class="absolute inset-0 m-auto text-emerald-800 w-6 h-6"></i>
+                        <div class="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl tracking-wide text-slate-900">
+                            RedHead<span class="text-red-700">Moto</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-emerald-700 hidden sm:block">Motivation & Travel</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('home')" class="nav-link text-sm font-medium transition-colors text-emerald-700 font-bold hover:text-red-600" data-target="home">Home</button>
+                    <button onclick="navigateTo('about')" class="nav-link text-sm font-medium transition-colors text-slate-600 hover:text-red-600" data-target="about">About</button>
+                    <button onclick="navigateTo('chicagogetaway')" class="nav-link text-sm font-medium transition-colors text-slate-600 hover:text-red-600" data-target="chicagogetaway">Chicago Getaway</button>
+                    <button onclick="navigateTo('blog')" class="nav-link text-sm font-medium transition-colors text-slate-600 hover:text-red-600" data-target="blog">Blog</button>
+                    <button onclick="navigateTo('shop')" class="nav-link text-sm font-medium transition-colors text-slate-600 hover:text-red-600" data-target="shop">Shop</button>
+                    
+                    <button class="bg-emerald-600 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-emerald-700 transition-all shadow-lg hover:shadow-emerald-200">
+                        Contact
+                    </button>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-800">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-xl border-t border-slate-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="navigateTo('home')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 rounded-md">Home</button>
+                <button onclick="navigateTo('about')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 rounded-md">About</button>
+                <button onclick="navigateTo('chicagogetaway')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 rounded-md">Chicago Getaway</button>
+                <button onclick="navigateTo('blog')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 rounded-md">Blog</button>
+                <button onclick="navigateTo('shop')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 rounded-md">Shop</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <div id="home" class="page-section active animate-fade-in">
+            <section class="relative min-h-screen flex items-center bg-white overflow-hidden pt-20">
+                <div class="absolute top-0 right-0 w-full md:w-1/2 h-full bg-emerald-50/50 z-0 skew-x-[-12deg] translate-x-20"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        
+                        <div class="order-2 md:order-1 space-y-6">
+                            <div class="inline-flex items-center px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-600 text-xs font-bold tracking-wider uppercase mb-2">
+                                <i data-lucide="heart" class="mr-2 w-3 h-3 fill-current"></i> Motivation & Lifestyle
+                            </div>
+                            
+                            <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-tight">
+                                Ride your life’s <br/>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">
+                                    journey
+                                </span> with <br/>
+                                <span class="relative inline-block">
+                                    deep meaning
+                                    <span class="absolute bottom-2 left-0 w-full h-3 bg-red-200/50 -z-10"></span>
+                                </span>
+                            </h1>
+                            
+                            <p class="text-lg text-slate-600 max-w-md leading-relaxed">
+                                Combining femininity with strength. A space for motivation, travel, and rewriting your own path.
+                            </p>
+            
+                            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                                <button onclick="navigateTo('chicagogetaway')" class="px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold shadow-xl shadow-emerald-200 hover:shadow-2xl hover:bg-emerald-700 transition-all flex items-center justify-center">
+                                    Chicago Getaway <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                                </button>
+                                <button onclick="navigateTo('about')" class="px-8 py-4 bg-white text-slate-800 border-2 border-slate-200 rounded-full font-semibold hover:border-emerald-500 hover:text-emerald-700 transition-all">
+                                    My Story
+                                </button>
+                            </div>
+                        </div>
+            
+                        <div class="order-1 md:order-2 relative h-[500px] md:h-[700px] flex items-center justify-center">
+                            <div class="absolute w-[80%] h-[80%] border-2 border-emerald-500 rounded-full opacity-20 -top-10 -right-10 animate-pulse"></div>
+                            <div class="absolute w-[60%] h-[60%] bg-red-100 rounded-full opacity-30 bottom-0 left-10 blur-3xl"></div>
+                            
+                            <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-all duration-700">
+                                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="RedHeadMoto" class="w-full h-full object-cover"/>
+                                <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-8 text-white">
+                                    <p class="font-bold text-lg">Inna Marunina</p>
+                                    <p class="text-sm opacity-80">Founder & Motivational Speaker</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-12">My Pillars of Strength</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 rounded-2xl bg-slate-50 hover:bg-emerald-50 transition-colors group">
+                            <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="mic" class="w-8 h-8 text-red-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Motivation & Speaking</h3>
+                            <p class="text-slate-600">Transforming mistakes into experience and wisdom.</p>
+                        </div>
+                        <div class="p-8 rounded-2xl bg-slate-50 hover:bg-emerald-50 transition-colors group">
+                            <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="globe" class="w-8 h-8 text-emerald-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Travel & Freedom</h3>
+                            <p class="text-slate-600">Riding through life and across borders with purpose.</p>
+                        </div>
+                        <div class="p-8 rounded-2xl bg-slate-50 hover:bg-emerald-50 transition-colors group">
+                            <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="briefcase" class="w-8 h-8 text-slate-800"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Business & Growth</h3>
+                            <p class="text-slate-600">Building resilience and success from the ground up.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="about" class="page-section animate-fade-in bg-white pt-24 pb-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-16">
+                    <span class="text-red-600 font-bold tracking-widest uppercase text-sm">My Story</span>
+                    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mt-2 mb-6">A Woman Who Never Gives Up</h1>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="prose prose-lg mx-auto text-slate-600">
+                    <p class="lead text-xl text-slate-800 font-medium mb-8 italic border-l-4 border-red-500 pl-6">
+                        "I’m a woman on a mission to live boldly and inspire others through movement and mindset."
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+                        <div class="bg-emerald-50 p-8 rounded-2xl">
+                            <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center"><i data-lucide="star" class="mr-2 w-5 h-5"></i> Quick Facts</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-600 mt-1"></i> Master degree in Human resource management</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-600 mt-1"></i> Speak three languages (Russian, English, French)</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-600 mt-1"></i> Visited 75 countries</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-600 mt-1"></i> Crossed the USA on motorcycle alone via Route 66</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-600 mt-1"></i> Certified Travel Industry Executive</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="mb-4">
+                                Born in Russia, rooted in Ukraine, now thriving in Chicago. From riding motorcycles across the USA to dancing through life’s challenges—I believe growth begins when we choose courage over comfort.
+                            </p>
+                            <p>
+                                One day I woke up and was terrified to realize that I had nothing left. I had completely lost my business and was drowning in enormous debt. In the mirror, I saw the reflection of an exhausted woman who no longer wanted to live.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The Turning Point</h3>
+                    <p class="mb-4">
+                        Everything became unrecognizable. Only two options remained: to lie down and die, or to recreate myself from the ground up.
+                    </p>
+                    <p class="mb-4 font-semibold text-emerald-700">
+                        I chose the second option. I took my son, one suitcase, a few books, and the bed from my old house. That’s how my new life began.
+                    </p>
+                    <p>
+                        Now I am creating a project that shows how you can transform your life in just 24 months. Over these 24 months, I’ve walked 15,000,000 steps, I’ve read hundreds of books — and all of this helped me tremendously.
+                    </p>
+
+                    <div class="bg-slate-900 text-white p-8 rounded-2xl mt-12 text-center">
+                        <p class="text-lg italic mb-6">
+                            "The only thing depression is truly afraid of is action. Discipline, a positive mindset, and consistent effort can lead you forward."
+                        </p>
+                        <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-bold transition-colors">
+                            Read Full Bio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chicagogetaway" class="page-section animate-fade-in bg-slate-50 min-h-screen pt-20">
+            <div class="relative bg-slate-900 text-white py-20 overflow-hidden">
+                <div class="absolute inset-0 opacity-40">
+                    <img src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Chicago" class="w-full h-full object-cover"/>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 text-center z-10">
+                    <h1 class="text-5xl font-bold mb-4 font-serif">Uplifting Getaway in Chicago</h1>
+                    <p class="text-xl text-emerald-300 max-w-2xl mx-auto">
+                        History, Architecture, Jazz, Mafia Stories, and Personal Transformation.
+                    </p>
+                    <div class="mt-8 inline-block bg-white/10 backdrop-blur-md px-6 py-2 rounded-full border border-white/20">
+                        <i data-lucide="calendar" class="inline-block w-5 h-5 mr-2 mb-1"></i> Next Group: <span class="font-bold">April 10–12</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="max-w-6xl mx-auto px-4 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    
+                    <div class="lg:col-span-2 space-y-12">
+                        <section>
+                            <h2 class="text-3xl font-bold text-slate-800 mb-6">Why This Trip?</h2>
+                            <p class="text-slate-600 leading-relaxed mb-4">
+                                I am a professional tour guide, and I genuinely love Chicago. My program is truly unique: it blends the city’s history, its iconic architecture, local food tastings, secret speakeasies, dramatic stories of 1930s mafia wars, and an evening of pure jazz ecstasy.
+                            </p>
+                            <p class="text-slate-600 leading-relaxed font-medium">
+                                And all of this is interwoven with my personal story — a story of losing everything, yet staying true to my principles. Not only surviving, but rising again.
+                            </p>
+                        </section>
+    
+                        <section>
+                            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center">
+                                <i data-lucide="map-pin" class="mr-3 text-red-500"></i> Itinerary
+                            </h2>
+                            
+                            <div class="space-y-8 relative border-l-2 border-emerald-200 ml-4 pl-8">
+                                <div class="relative">
+                                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-emerald-500 border-4 border-white shadow-md"></span>
+                                    <h3 class="text-xl font-bold text-slate-900">April 10 — Arrival & Welcome</h3>
+                                    <p class="text-slate-600 mt-2">Guests may arrive at any time. 7:30 PM — Welcome gathering at the hotel: light reception and personal introductions.</p>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-emerald-500 border-4 border-white shadow-md"></span>
+                                    <h3 class="text-xl font-bold text-slate-900">April 11 — Explore Chicago & Gangsters</h3>
+                                    <p class="text-slate-600 mt-2">10:00 AM — Highlights Tour. 2:00 PM — Deep Dish Pizza tasting. 6:00 PM — Gangster History Tour with secret speakeasy and Mafia Museum. 8:00 PM — Dinner with live jazz.</p>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-emerald-500 border-4 border-white shadow-md"></span>
+                                    <h3 class="text-xl font-bold text-slate-900">April 12 — Architecture & Icons</h3>
+                                    <p class="text-slate-600 mt-2">10:00 AM — River Architecture Cruise. 12:00 PM — Skyscraper observation deck. 1:00 PM — Chicago-Style Hot Dog tasting.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+    
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl sticky top-24 border-t-4 border-emerald-500">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-6">Pricing</h3>
+                            
+                            <div class="space-y-4 mb-8">
+                                <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                                    <span class="text-slate-600">Single Room (4* Hotel)</span>
+                                    <span class="text-xl font-bold text-emerald-700">$1,360</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                                    <span class="text-slate-600">Double Room (Per Person)</span>
+                                    <span class="text-xl font-bold text-emerald-700">$1,045</span>
+                                </div>
+                            </div>
+    
+                            <div class="bg-emerald-50 p-4 rounded-lg mb-8">
+                                <h4 class="font-bold text-emerald-900 mb-2 text-sm uppercase">Includes:</h4>
+                                <ul class="text-sm text-emerald-800 space-y-2">
+                                    <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> 2 nights in 4-star hotel</li>
+                                    <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> Welcome reception</li>
+                                    <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> All Tours & Entry Tickets</li>
+                                    <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> Pizza & Hot Dog Tastings</li>
+                                </ul>
+                            </div>
+    
+                            <button class="w-full py-4 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors shadow-lg hover:shadow-red-200">
+                                Book Your Spot
+                            </button>
+                            <p class="text-xs text-center text-slate-400 mt-4">Individual dates available upon request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="blog" class="page-section pt-24 pb-20 max-w-7xl mx-auto px-4 animate-fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-slate-900">The Journey Blog</h1>
+                <p class="text-slate-500 mt-2">Insights on Motivation, Business, Health, and Relationships.</p>
+            </div>
+        
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group cursor-pointer rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all bg-white border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 text-xs font-bold text-emerald-800 rounded uppercase tracking-wide z-10">Motivation</div>
+                        <img src="https://images.unsplash.com/photo-1544367563-12123d8965cd?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6">
+                        <span class="text-slate-400 text-xs">Oct 12, 2024</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3 group-hover:text-emerald-700 transition-colors">Why I Chose Courage Over Comfort</h3>
+                        <p class="text-slate-600 text-sm line-clamp-2">Click to read more about this journey and the lessons learned along the way.</p>
+                        <div class="mt-4 flex items-center text-red-600 text-sm font-semibold">
+                            Read Article <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all bg-white border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 text-xs font-bold text-emerald-800 rounded uppercase tracking-wide z-10">Travel</div>
+                        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c3d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6">
+                        <span class="text-slate-400 text-xs">Sep 28, 2024</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3 group-hover:text-emerald-700 transition-colors">Route 66: Crossing the USA Solo</h3>
+                        <p class="text-slate-600 text-sm line-clamp-2">A motorcycle journey across America that changed my perspective on freedom.</p>
+                        <div class="mt-4 flex items-center text-red-600 text-sm font-semibold">
+                            Read Article <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all bg-white border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 text-xs font-bold text-emerald-800 rounded uppercase tracking-wide z-10">Business</div>
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6">
+                        <span class="text-slate-400 text-xs">Sep 15, 2024</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3 group-hover:text-emerald-700 transition-colors">Rebuilding From Scratch: My 24 Month Plan</h3>
+                        <p class="text-slate-600 text-sm line-clamp-2">How I recovered from bankruptcy and built a new life step by step.</p>
+                        <div class="mt-4 flex items-center text-red-600 text-sm font-semibold">
+                            Read Article <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="shop" class="page-section pt-24 pb-20 max-w-7xl mx-auto px-4 animate-fade-in">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900">Shop RedHeadMoto</h1>
+                <p class="text-slate-500 mt-2">Curated items for the fearless traveler.</p>
+            </div>
+        
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden group">
+                    <div class="h-64 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">View</button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-slate-800">Ride Meaningful Tee</h3>
+                        <p class="text-emerald-600 font-medium mt-1">$35.00</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden group">
+                    <div class="h-64 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">View</button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-slate-800">Leather Moto Journal</h3>
+                        <p class="text-emerald-600 font-medium mt-1">$45.00</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden group">
+                    <div class="h-64 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">View</button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-slate-800">Chicago Guidebook</h3>
+                        <p class="text-emerald-600 font-medium mt-1">$25.00</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden group">
+                    <div class="h-64 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">View</button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-slate-800">Signature Mug</h3>
+                        <p class="text-emerald-600 font-medium mt-1">$18.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center mb-6">
+                    <span class="font-bold text-2xl tracking-wide">
+                        RedHead<span class="text-red-600">Moto</span>
+                    </span>
+                </div>
+                <p class="text-slate-400 max-w-sm mb-6">
+                    When a person makes a mistake, he gains an experience. When a person makes a lot of mistakes — he becomes a Motivational Speaker.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-600 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-600 transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-600 transition-colors"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-lg mb-6">Navigation</h4>
+                <ul class="space-y-3 text-slate-400">
+                    <li onclick="navigateTo('home')" class="cursor-pointer hover:text-white transition-colors">Home</li>
+                    <li onclick="navigateTo('about')" class="cursor-pointer hover:text-white transition-colors">About Me</li>
+                    <li onclick="navigateTo('chicagogetaway')" class="cursor-pointer hover:text-white transition-colors">Chicago Getaway</li>
+                    <li onclick="navigateTo('blog')" class="cursor-pointer hover:text-white transition-colors">Blog</li>
+                    <li onclick="navigateTo('shop')" class="cursor-pointer hover:text-white transition-colors">Shop</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6">Contact</h4>
+                <p class="text-slate-400 mb-2">Chicago, USA</p>
+                <p class="text-slate-400 mb-2">contact@redheadmoto.com</p>
+                <button class="mt-4 px-6 py-2 border border-emerald-500 text-emerald-400 rounded hover:bg-emerald-900 transition-colors">
+                    Subscribe for Updates
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-16 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+            © 2025 RedHeadMoto. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navigation Logic
+        function navigateTo(tabId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden'); // Ensure styling consistency
+                page.style.display = 'none';
+            });
+
+            // Show target page
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.add('active');
+                target.classList.remove('hidden');
+                target.style.display = 'block';
+                
+                // Reset animation
+                target.classList.remove('animate-fade-in');
+                void target.offsetWidth; // trigger reflow
+                target.classList.add('animate-fade-in');
+            }
+
+            // Update Nav Styles
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if(link.getAttribute('data-target') === tabId) {
+                    link.classList.add('text-emerald-700', 'font-bold');
+                    link.classList.remove('text-slate-600');
+                } else {
+                    link.classList.remove('text-emerald-700', 'font-bold');
+                    link.classList.add('text-slate-600');
+                }
+            });
+
+            // Close Mobile Menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Scroll Effect for Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-white', 'shadow-md', 'py-2');
+                nav.classList.remove('bg-transparent', 'py-4');
+            } else {
+                nav.classList.remove('bg-white', 'shadow-md', 'py-2');
+                nav.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // Initialize Home Page
+        navigateTo('home');
+    </script>
+</body>
+</html>
